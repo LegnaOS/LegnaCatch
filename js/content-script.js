@@ -247,6 +247,11 @@
         event.stopPropagation();
         event.stopImmediatePropagation();
 
+        // 扩展被重载/卸载后 上下文失效 直接丢弃页面转发来的消息 避免刷 "Extension context invalidated"
+        try {
+            if (!chrome.runtime?.id) { return; }
+        } catch (e) { return; }
+
         if (event.data.action == "catCatchAddMedia") {
             if (!event.data.url) { return; }
 

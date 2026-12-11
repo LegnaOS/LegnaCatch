@@ -1,5 +1,10 @@
 # 更新说明
 
+## 1.0.2
+
+- 深度搜索：YouTube 开启 Trusted Types 时不再触发 Blob Worker 的 TrustedScriptURL 报错
+- 扩展重载后页面转发消息时不再刷「Extension context invalidated」
+
 ## 1.0.1
 
 - 全站品牌统一为 LegnaCatch（弹窗 / 下载器 / 设置 / 安装页 / 各语言包）

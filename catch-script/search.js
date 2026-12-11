@@ -43,14 +43,19 @@
     // 检测是否能够正常加载 Blob URL 的 Worker
     let supportsBlobWorker = true;
     try {
-        const testBlob = new Blob([''], { type: 'text/javascript' });
-        const testUrl = URL.createObjectURL(testBlob);
-        const testWorker = new _Worker(testUrl);
-        testWorker.addEventListener("error", function () {
-            testWorker.terminate();
-            URL.revokeObjectURL(testUrl);
+        // 页面开启 Trusted Types (YouTube) 时 Blob URL 会被 CSP 拦截并在控制台刷报错 直接判定不支持
+        if (self.trustedTypes && self.trustedTypes.createPolicy) {
             supportsBlobWorker = false;
-        });
+        } else {
+            const testBlob = new Blob([''], { type: 'text/javascript' });
+            const testUrl = URL.createObjectURL(testBlob);
+            const testWorker = new _Worker(testUrl);
+            testWorker.addEventListener("error", function () {
+                testWorker.terminate();
+                URL.revokeObjectURL(testUrl);
+                supportsBlobWorker = false;
+            });
+        }
     } catch (e) {
         supportsBlobWorker = false;
     }
