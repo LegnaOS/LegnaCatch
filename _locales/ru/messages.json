@@ -1,6 +1,6 @@
 {
   "catCatch": {
-    "message": "cat-catch"
+    "message": "LegnaCatch"
   },
   "description": {
     "message": "Инструмент для перехвата веб-медиа"
@@ -191,19 +191,19 @@
     "message": "Опция"
   },
   "titleOption": {
-    "message": "Настройки cat-catch"
+    "message": "Настройки LegnaCatch"
   },
   "titleDownload": {
-    "message": "Загрузка cat-catch"
+    "message": "Загрузка LegnaCatch"
   },
   "titleM3U8": {
-    "message": "Парсер m3u8 cat-catch"
+    "message": "Парсер m3u8 LegnaCatch"
   },
   "titleJson": {
-    "message": "Форматирование JSON cat-catch"
+    "message": "Форматирование JSON LegnaCatch"
   },
   "titledash": {
-    "message": "Парсер Dash cat-catch"
+    "message": "Парсер Dash LegnaCatch"
   },
   "suffix": {
     "message": "Суффикс"
@@ -341,7 +341,7 @@
     "message": "По умолчанию используется User Agent текущего браузера"
   },
   "alwaysDisableCatCatcher": {
-    "message": "Всегда отключать загрузчик Cat-Catch"
+    "message": "Всегда отключать загрузчик LegnaCatch"
   },
   "autoClosePageAfterDownload": {
     "message": "Автоматически закрывать страницу после загрузки"

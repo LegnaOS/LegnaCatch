@@ -75,7 +75,7 @@ $("#blockAddUrl").bind("click", function () {
     $("#blockUrlList").append(Gethtml("blockUrl", { state: true }));
     $("#blockUrlList [name=url]").last().focus();
 });
-$("#version").html("LegnaCatch v" + chrome.runtime.getManifest().version + "（基于猫抓 " + chrome.runtime.getManifest().version + "）");
+$("#version").html("LegnaCatch v" + chrome.runtime.getManifest().version + "（基于 cat-catch 开源项目）");
 
 $("#documentationURL").attr("href", G.documentationURL.url).text(G.documentationURL.url);
 $("#githubURL").attr("href", G.githubURL.url).text(G.githubURL.url);
@@ -330,7 +330,7 @@ $("#exportOptions").bind("click", function () {
         let ExportData = JSON.stringify(items);
         ExportData = "data:text/plain," + Base64.encode(ExportData);
         let date = new Date();
-        const filename = `cat-catch-${chrome.runtime.getManifest().version}-${date.getFullYear()}${appendZero(date.getMonth() + 1)}${appendZero(date.getDate())}T${appendZero(date.getHours())}${appendZero(date.getMinutes())}.txt`;
+        const filename = `legnacatch-${chrome.runtime.getManifest().version}-${date.getFullYear()}${appendZero(date.getMonth() + 1)}${appendZero(date.getDate())}T${appendZero(date.getHours())}${appendZero(date.getMinutes())}.txt`;
         if (G.isFirefox) {
             downloadDataURL(ExportData, filename);
             return;

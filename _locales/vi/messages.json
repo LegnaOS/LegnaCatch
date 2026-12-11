@@ -1,6 +1,6 @@
 {
   "catCatch": {
-    "message": "cat-catch"
+    "message": "LegnaCatch"
   },
   "description": {
     "message": "Công cụ bắt link media trên web"
@@ -191,19 +191,19 @@
     "message": "Tùy chọn"
   },
   "titleOption": {
-    "message": "Tùy chọn cat-catch"
+    "message": "Tùy chọn LegnaCatch"
   },
   "titleDownload": {
-    "message": "Tải xuống cat-catch"
+    "message": "Tải xuống LegnaCatch"
   },
   "titleM3U8": {
-    "message": "Trình phân tích m3u8 cat-catch"
+    "message": "Trình phân tích m3u8 LegnaCatch"
   },
   "titleJson": {
-    "message": "Trình định dạng json cat-catch"
+    "message": "Trình định dạng json LegnaCatch"
   },
   "titledash": {
-    "message": "Trình phân tích Dash cat-catch"
+    "message": "Trình phân tích Dash LegnaCatch"
   },
   "suffix": {
     "message": "Đuôi tệp"
@@ -341,7 +341,7 @@
     "message": "Mặc định sử dụng User Agent của trình duyệt hiện tại"
   },
   "alwaysDisableCatCatcher": {
-    "message": "Luôn tắt trình tải xuống Cat-Catch"
+    "message": "Luôn tắt trình tải xuống LegnaCatch"
   },
   "autoClosePageAfterDownload": {
     "message": "Tự động đóng trang sau khi tải xong"

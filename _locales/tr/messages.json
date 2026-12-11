@@ -1,6 +1,6 @@
 {
   "catCatch": {
-    "message": "cat-catch"
+    "message": "LegnaCatch"
   },
   "description": {
     "message": "Web medya sniffer aracı"
@@ -191,19 +191,19 @@
     "message": "Seçenek"
   },
   "titleOption": {
-    "message": "cat-catch Seçeneği"
+    "message": "LegnaCatch Seçeneği"
   },
   "titleDownload": {
-    "message": "cat-catch İndir"
+    "message": "LegnaCatch İndir"
   },
   "titleM3U8": {
-    "message": "cat-catch m3u8 Ayrıştırıcısı"
+    "message": "LegnaCatch m3u8 Ayrıştırıcısı"
   },
   "titleJson": {
-    "message": "cat-catch json biçimlendirici"
+    "message": "LegnaCatch json biçimlendirici"
   },
   "titledash": {
-    "message": "cat-catch Dash Ayrıştırıcısı"
+    "message": "LegnaCatch Dash Ayrıştırıcısı"
   },
   "suffix": {
     "message": "Eki"
@@ -341,7 +341,7 @@
     "message": "Varsayılan olarak geçerli tarayıcının Kullanıcı Aracısı"
   },
   "alwaysDisableCatCatcher": {
-    "message": "Her Zaman Cat-Catch İndiriciyi Devre Dışı Bırak"
+    "message": "Her Zaman LegnaCatch İndiriciyi Devre Dışı Bırak"
   },
   "autoClosePageAfterDownload": {
     "message": "İndirmeden Sonra Sayfayı Otomatik Kapat"

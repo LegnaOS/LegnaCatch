@@ -1,6 +1,6 @@
 {
   "catCatch": {
-    "message": "cat-catch"
+    "message": "LegnaCatch"
   },
   "description": {
     "message": "웹 미디어 스니핑 도구"
@@ -191,19 +191,19 @@
     "message": "옵션"
   },
   "titleOption": {
-    "message": "cat-catch 옵션"
+    "message": "LegnaCatch 옵션"
   },
   "titleDownload": {
-    "message": "cat-catch 다운로드"
+    "message": "LegnaCatch 다운로드"
   },
   "titleM3U8": {
-    "message": "cat-catch M3U8 파서"
+    "message": "LegnaCatch M3U8 파서"
   },
   "titleJson": {
-    "message": "cat-catch JSON 포맷터"
+    "message": "LegnaCatch JSON 포맷터"
   },
   "titledash": {
-    "message": "cat-catch Dash 파서"
+    "message": "LegnaCatch Dash 파서"
   },
   "suffix": {
     "message": "확장자"
@@ -341,7 +341,7 @@
     "message": "기본값은 현재 브라우저의 User Agent입니다"
   },
   "alwaysDisableCatCatcher": {
-    "message": "Cat-Catch 다운로더 항상 비활성화"
+    "message": "LegnaCatch 다운로더 항상 비활성화"
   },
   "autoClosePageAfterDownload": {
     "message": "다운로드 후 페이지 자동 닫기"

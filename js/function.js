@@ -391,12 +391,25 @@ function filterFileName(str, text) {
 
     // 前后不能是 “.”
     if (str.endsWith(".")) {
-        str = str + "catCatch";
+        str = str + "LegnaCatch";
     }
     if (str.startsWith(".")) {
-        str = "catCatch" + str;
+        str = "LegnaCatch" + str;
     }
     return str;
+}
+
+/**
+ * 文件名缺后缀时补上资源类型对应的后缀 避免下载的文件没有扩展名
+ * @param {String} name 文件名
+ * @param {String} ext 扩展名 (不含点)
+ * @returns {String} 带后缀的文件名
+ */
+function ensureExt(name, ext) {
+    if (!name || !ext) { return name; }
+    ext = String(ext).toLowerCase();
+    if (String(name).toLowerCase().endsWith("." + ext)) { return name; }
+    return name + "." + ext;
 }
 
 /**

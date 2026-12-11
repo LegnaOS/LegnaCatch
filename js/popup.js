@@ -54,6 +54,34 @@ chrome.downloads.onChanged.addListener(function (item) {
 // 复选框状态 点击返回或者全选后 影响新加入的资源 复选框勾选状态
 let checkboxState = true;
 
+// 资源类型徽标：把每个条目“是什么”直接标出来，避免只看到一串 URL / 文件名
+function lcKindBadge(item) {
+    const track = item.capture || item.ump;
+    const ext = String(item.ext || "").toLowerCase();
+    if (track) {
+        const mime = String(track.mime || item.type || "");
+        const audio = /^audio\//.test(mime);
+        let label = audio ? "音频轨" : "视频轨";
+        const q = /(?:^|[\.])(\d{3,4}p|audio|hd|sd|uhd)[\.]?/i.exec(String(item.name || ""));
+        if (!audio && q) { label += " " + q[1]; }
+        return { text: label + " · " + (ext || "mp4"), cls: audio ? "lc-badge-audio" : "lc-badge-video" };
+    }
+    const mime = String(item.type || "");
+    if (item.parsing === "m3u8" || item.parsing === "m3u" || ext === "m3u8" || ext === "m3u") { return { text: "直播流 · m3u8", cls: "lc-badge-live" }; }
+    if (item.parsing === "mpd" || ext === "mpd") { return { text: "清单 · mpd", cls: "lc-badge-manifest" }; }
+    if (mime.startsWith("video/")) { return { text: "视频 · " + (ext || "video"), cls: "lc-badge-video" }; }
+    if (mime.startsWith("audio/")) { return { text: "音频 · " + (ext || "audio"), cls: "lc-badge-audio" }; }
+    if (mime.startsWith("image/")) { return { text: "图片 · " + (ext || "image"), cls: "lc-badge-image" }; }
+    const videoExts = ["mp4","webm","mov","mkv","flv","avi","wmv","m4v","ts","m2ts"];
+    if (videoExts.includes(ext)) { return { text: "视频 · " + ext, cls: "lc-badge-video" }; }
+    const audioExts = ["mp3","m4a","aac","wav","ogg","oga","opus","flac","weba"];
+    if (audioExts.includes(ext)) { return { text: "音频 · " + ext, cls: "lc-badge-audio" }; }
+    const imgExts = ["jpg","jpeg","png","gif","webp","bmp","svg","avif"];
+    if (imgExts.includes(ext)) { return { text: "图片 · " + ext, cls: "lc-badge-image" }; }
+    if (ext) { return { text: ext.toUpperCase(), cls: "lc-badge-res" }; }
+    return { text: "资源", cls: "lc-badge-res" };
+}
+
 // 生成资源DOM
 function AddMedia(data, currentTab = true) {
   data._title = data.title;
@@ -65,6 +93,7 @@ function AddMedia(data, currentTab = true) {
   if (data.name && data.name.length >= 50 && !_tabId) {
     trimName = trimName.substr(0, 20) + '...' + trimName.substr(-30);
   }
+  const badge = lcKindBadge(data);
   // 添加页面DOM引用
   Object.defineProperty(data, "pageDOM", {
     get() { return pageDOM; }
@@ -77,7 +106,7 @@ function AddMedia(data, currentTab = true) {
       if (isEmpty(downFileName)) {
         downFileName = data.name;
       }
-      return downFileName;
+      return ensureExt(downFileName, data.ext);
     },
     configurable: true
   });
@@ -114,21 +143,26 @@ function AddMedia(data, currentTab = true) {
   data.html = $(`
         <div class="panel">
             <div class="panel-heading">
-                <input type="checkbox" class="DownCheck"/>
-                ${G.ShowWebIco ? `<img class="favicon ${!data.favIconUrl ? "faviconFlag" : ""}" requestId="${data.requestId}" src="${data.favIconUrl}"/>` : ""}
-                <img src="img/regex.png" class="regex ${data.isRegex ? "" : "hide"}" title="${i18n.regexTitle}"/>
-                <span class="group">${data.group && G.showGroup ? `[${data.group}]` : ""}</span>
-                <span class="name ${data.parsing || data.isRegex || data.tabId == -1 ? "bold" : ""}">${trimName}</span>
-                <span class="size ${data.size ? "" : "hide"}">${data.size}</span>
-                <img src="img/copy.png" class="icon copy" id="copy" title="${i18n.copy}"/>
-                <img src="img/parsing.png" class="icon parsing ${data.parsing ? "" : "hide"}" id="parsing" data-type="${data.parsing}" title="${i18n.parser}"/>
-                <img src="img/play.png" class="icon play ${data.isPlay ? "" : "hide"}" id="play" title="${i18n.preview}"/>
-                <img src="img/download.svg" class="icon download" id="download" title="${i18n.download}"/>
-                <img src="img/send2ffmpeg.svg" class="icon send2ffmpeg ${data.ump ? "" : "hide"}" id="umpMerge" title="${i18n.onlineMerge}"/>
-                <img src="img/aria2.png" class="icon aria2 ${G.enableAria2Rpc ? "" : "hide"}"" id="aria2" title="Aria2"/>
-                <img src="img/invoke.svg" class="icon invoke ${G.invoke ? "" : "hide"}"" id="invoke" title="${i18n.invoke}"/>
-                <img src="img/send.svg" class="icon send ${G.send2localManual || G.send2local ? "" : "hide"}"" id="send2local" title="${i18n.send2local}"/>
-                <img src="img/mqtt.svg" class="icon mqtt ${G.mqttEnable ? "" : "hide"}" id="mqtt" title="${i18n.send2MQTT}"/>
+                <div class="lc-head-main">
+                    <input type="checkbox" class="DownCheck"/>
+                    ${G.ShowWebIco ? `<img class="favicon ${!data.favIconUrl ? "faviconFlag" : ""}" requestId="${data.requestId}" src="${data.favIconUrl}"/>` : ""}
+                    <img src="img/regex.png" class="regex ${data.isRegex ? "" : "hide"}" title="${i18n.regexTitle}"/>
+                    <span class="group">${data.group && G.showGroup ? `[${data.group}]` : ""}</span>
+                    <span class="name ${data.parsing || data.isRegex || data.tabId == -1 ? "bold" : ""}">${trimName}</span>
+                    <span class="lc-badge ${badge.cls}">${badge.text}</span>
+                    <span class="size ${data.size ? "" : "hide"}">${data.size}</span>
+                </div>
+                <div class="lc-head-actions">
+                    <img src="img/copy.png" class="icon copy" id="copy" title="${i18n.copy}"/>
+                    <img src="img/parsing.png" class="icon parsing ${data.parsing ? "" : "hide"}" id="parsing" data-type="${data.parsing}" title="${i18n.parser}"/>
+                    <img src="img/play.png" class="icon play ${data.isPlay ? "" : "hide"}" id="play" title="${i18n.preview}"/>
+                    <button type="button" class="lc-download-btn" id="download" title="${i18n.download}"><img src="img/download.svg" class="lc-download-icon"/><span>${i18n.download}</span></button>
+                    <img src="img/send2ffmpeg.svg" class="icon send2ffmpeg ${data.ump ? "" : "hide"}" id="umpMerge" title="${i18n.onlineMerge}"/>
+                    <img src="img/aria2.png" class="icon aria2 ${G.enableAria2Rpc ? "" : "hide"}" id="aria2" title="Aria2"/>
+                    <img src="img/invoke.svg" class="icon invoke ${G.invoke ? "" : "hide"}" id="invoke" title="${i18n.invoke}"/>
+                    <img src="img/send.svg" class="icon send ${G.send2localManual || G.send2local ? "" : "hide"}" id="send2local" title="${i18n.send2local}"/>
+                    <img src="img/mqtt.svg" class="icon mqtt ${G.mqttEnable ? "" : "hide"}" id="mqtt" title="${i18n.send2MQTT}"/>
+                </div>
             </div>
             <div class="url hide">
                 <div id="mediaInfo" data-state="false">

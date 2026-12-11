@@ -1,6 +1,6 @@
 {
   "catCatch": {
-    "message": "cat-catch"
+    "message": "LegnaCatch"
   },
   "description": {
     "message": "Herramienta de rastreo de medios web"
@@ -191,19 +191,19 @@
     "message": "Opciones"
   },
   "titleOption": {
-    "message": "Opciones cat-catch"
+    "message": "Opciones LegnaCatch"
   },
   "titleDownload": {
-    "message": "Descargar con cat-catch"
+    "message": "Descargar con LegnaCatch"
   },
   "titleM3U8": {
-    "message": "Analizar m3u8 con cat-catch"
+    "message": "Analizar m3u8 con LegnaCatch"
   },
   "titleJson": {
-    "message": "Formateador json con cat-catch"
+    "message": "Formateador json con LegnaCatch"
   },
   "titledash": {
-    "message": "Analizar dash con cat-catch"
+    "message": "Analizar dash con LegnaCatch"
   },
   "suffix": {
     "message": "Sufijo"
@@ -341,7 +341,7 @@
     "message": "Predeterminado, agente usuario del navegador actual"
   },
   "alwaysDisableCatCatcher": {
-    "message": "Desactivar siempre descargador Cat-Catch"
+    "message": "Desactivar siempre descargador LegnaCatch"
   },
   "autoClosePageAfterDownload": {
     "message": "Cerrar la página después de descargar"

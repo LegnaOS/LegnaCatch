@@ -174,14 +174,47 @@
         decoder.end();
     }
 
+    // 主动拉取完整流 不等播放器把整条视频缓冲完
+    // 播放器按进度读取时 旁路只能拿到已经缓冲的数据; 这里对同一地址再发一次
+    // bytes=0- 的请求 一次拿到完整流 轨道就能直接变完整
+    const eagerFetched = new Set();  // 已经主动拉取过的响应地址
+    function eagerFetchFull(url, init) {
+        if (!url || eagerFetched.has(url)) { return; }
+        eagerFetched.add(url);
+        const videoId = pageVideoId();
+        if (!videoId) { return; }
+        const headers = {};
+        if (init?.headers) {
+            if (typeof init.headers.forEach === "function") {
+                init.headers.forEach(function (value, key) { headers[key] = value; });
+            } else {
+                Object.assign(headers, init.headers);
+            }
+        }
+        delete headers.range;
+        delete headers.Range;
+        headers.range = "bytes=0-";
+        try {
+            fetch(url, { method: "GET", credentials: "include", headers }).then(function (full) {
+                if (full.ok && full.body && UMP.isUMP(full.headers.get("content-type"))) {
+                    readResponse(full);
+                }
+            }, function () { });
+        } catch (e) { }
+    }
+
     // fetch
     const _fetch = window.fetch;
     window.fetch = function () {
+        const request = arguments[0];
+        const init = arguments[1] || {};
+        const url = typeof request === "string" ? request : (request && request.url);
         const promise = _fetch.apply(this, arguments);
         promise.then(function (response) {
             try {
                 if (response.ok && response.body && UMP.isUMP(response.headers.get("content-type"))) {
                     readResponse(response.clone());
+                    eagerFetchFull(url, init);
                 }
             } catch (e) { }
         }, function () { });
@@ -201,6 +234,7 @@
                 const decoder = createDecoder();
                 decoder.push(new Uint8Array(this.response));
                 decoder.end();
+                eagerFetchFull(this.responseURL, {});
             } catch (e) { }
         });
         return _xhrSend.apply(this, arguments);

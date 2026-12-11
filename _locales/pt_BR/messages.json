@@ -1,6 +1,6 @@
 {
   "catCatch": {
-    "message": "cat-catch"
+    "message": "LegnaCatch"
   },
   "description": {
     "message": "Ferramenta de detecção de mídia da web"
@@ -191,19 +191,19 @@
     "message": "Opção"
   },
   "titleOption": {
-    "message": "Cat-catch Opção"
+    "message": "LegnaCatch Opção"
   },
   "titleDownload": {
-    "message": "Cat-catch Baixar"
+    "message": "LegnaCatch Baixar"
   },
   "titleM3U8": {
-    "message": "Cat-catch Analisador M3u8"
+    "message": "LegnaCatch Analisador M3u8"
   },
   "titleJson": {
-    "message": "Cat-catch Formatador Json"
+    "message": "LegnaCatch Formatador Json"
   },
   "titledash": {
-    "message": "Cat-catch Analisador Dash"
+    "message": "LegnaCatch Analisador Dash"
   },
   "suffix": {
     "message": "Sufixo"
@@ -341,7 +341,7 @@
     "message": "Padrão para o User Agent do navegador atual"
   },
   "alwaysDisableCatCatcher": {
-    "message": "Sempre desativar o Cat-Catch Downloader"
+    "message": "Sempre desativar o LegnaCatch Downloader"
   },
   "autoClosePageAfterDownload": {
     "message": "Fechar Página Automaticamente Após Download"

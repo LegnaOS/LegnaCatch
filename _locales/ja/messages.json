@@ -1,6 +1,6 @@
 {
   "catCatch": {
-    "message": "cat-catch"
+    "message": "LegnaCatch"
   },
   "description": {
     "message": "ウェブメディア探す TOOL"
@@ -191,19 +191,19 @@
     "message": "オプション"
   },
   "titleOption": {
-    "message": "cat-catch 設定"
+    "message": "LegnaCatch 設定"
   },
   "titleDownload": {
-    "message": "cat-catch ダウンローダー"
+    "message": "LegnaCatch ダウンローダー"
   },
   "titleM3U8": {
-    "message": "cat-catch M3U8パーサー"
+    "message": "LegnaCatch M3U8パーサー"
   },
   "titleJson": {
-    "message": "cat-catch JSONフォーマット"
+    "message": "LegnaCatch JSONフォーマット"
   },
   "titledash": {
-    "message": "cat-catch DASHパーサー"
+    "message": "LegnaCatch DASHパーサー"
   },
   "suffix": {
     "message": "サフィックス"
@@ -341,7 +341,7 @@
     "message": "空欄でブラウザデフォルトUser Agent使用"
   },
   "alwaysDisableCatCatcher": {
-    "message": "常にcat-catchダウンローダー無効"
+    "message": "常にLegnaCatchダウンローダー無効"
   },
   "autoClosePageAfterDownload": {
     "message": "ダウンロード後自動クローズ"

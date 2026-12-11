@@ -28,7 +28,7 @@ window.addEventListener('DOMContentLoaded', function () {
             document.getElementById('agreeText').textContent = 'Agree';
             document.getElementById('uninstallText').textContent = 'Uninstall Extension';
         } else {
-            document.getElementById('main-title').textContent = '恭喜 猫抓 扩展已成功安装 !';
+            document.getElementById('main-title').textContent = '恭喜 LegnaCatch 扩展已成功安装 !';
             document.getElementById('subtitle').textContent = 'Installation successful !';
             document.getElementById('welcome-title').textContent = '希望本扩展能帮助到你';
             document.getElementById('privacy-title').textContent = '隐私政策 / Privacy Policy';

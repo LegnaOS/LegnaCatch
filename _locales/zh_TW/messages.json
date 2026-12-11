@@ -1,6 +1,6 @@
 {
   "catCatch": {
-    "message": "貓抓"
+    "message": "LegnaCatch"
   },
   "description": {
     "message": "網頁媒體嗅探工具"
@@ -191,19 +191,19 @@
     "message": "選項"
   },
   "titleOption": {
-    "message": "貓抓 設定"
+    "message": "LegnaCatch 設定"
   },
   "titleDownload": {
-    "message": "貓抓 下載器"
+    "message": "LegnaCatch 下載器"
   },
   "titleM3U8": {
-    "message": "貓抓 M3U8解析器"
+    "message": "LegnaCatch M3U8解析器"
   },
   "titleJson": {
-    "message": "貓抓 json格式化"
+    "message": "LegnaCatch json格式化"
   },
   "titledash": {
-    "message": "貓抓 dash解析器"
+    "message": "LegnaCatch dash解析器"
   },
   "suffix": {
     "message": "後綴"
@@ -341,7 +341,7 @@
     "message": "留空預設為目前瀏覽器 User Agent"
   },
   "alwaysDisableCatCatcher": {
-    "message": "永遠不啟用貓抓下載器"
+    "message": "永遠不啟用 LegnaCatch 下載器"
   },
   "autoClosePageAfterDownload": {
     "message": "下載完自動關閉頁面"

@@ -296,6 +296,10 @@ function findMedia(data, isRegex = false, filter = false, timer = false) {
         if (data.extraExt) {
             info.ext = data.extraExt;
         }
+        // YouTube 等站点路径名没有扩展名 (videoplayback) 按类型补上后缀 便于识别和下载
+        if (info.ext && info.name && !String(info.name).toLowerCase().endsWith("." + String(info.ext).toLowerCase())) {
+            info.name = info.name + "." + info.ext;
+        }
         // 不存在 initiator 和 referer 使用web url代替initiator
         if (info.initiator == undefined || info.initiator == "null") {
             info.initiator = info.requestHeaders?.referer ?? webInfo?.url;
@@ -313,10 +317,11 @@ function findMedia(data, isRegex = false, filter = false, timer = false) {
         chrome.runtime.sendMessage({ Message: "popupAddData", data: info }, function () {
             if (G.featAutoDownTabId.size > 0 && G.featAutoDownTabId.has(info.tabId) && chrome.downloads?.State) {
                 try {
-                    const downDir = info.title == "NULL" ? "CatCatch/" : stringModify(info.title) + "/";
+                    const downDir = info.title == "NULL" ? "LegnaCatch/" : stringModify(info.title) + "/";
                     let fileName = isEmpty(info.name) ? stringModify(info.title) + '.' + info.ext : decodeName(info.name);
+                    fileName = ensureExt(fileName, info.ext);
                     if (G.TitleName) {
-                        fileName = filterFileName(templates(G.downFileName, info));
+                        fileName = ensureExt(filterFileName(templates(G.downFileName, info)), info.ext);
                     } else {
                         fileName = downDir + fileName;
                     }
