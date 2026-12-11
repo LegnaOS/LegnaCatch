@@ -1,0 +1,92 @@
+{
+  "steps": [
+    {
+      "name": "page",
+      "data": {
+        "href": "https://www.douyin.com/",
+        "title": "Douyin Fixture",
+        "hooked": true,
+        "extractor": "object",
+        "router": true,
+        "fetchOk": true
+      }
+    },
+    {
+      "name": "extension",
+      "data": {
+        "id": "egpaogngnfhjpblfoeboadfijbhiaagb"
+      }
+    },
+    {
+      "name": "tabs",
+      "data": [
+        {
+          "id": 1205033030,
+          "url": "about:blank"
+        },
+        {
+          "id": 1205033031,
+          "url": "https://www.douyin.com/"
+        },
+        {
+          "id": 1205033032,
+          "url": "chrome-extension://egpaogngnfhjpblfoeboadfijbhiaagb/install.html"
+        },
+        {
+          "id": 1205033033,
+          "url": "chrome-extension://egpaogngnfhjpblfoeboadfijbhiaagb/popup.html"
+        }
+      ]
+    },
+    {
+      "name": "captured",
+      "data": {
+        "count": 4,
+        "items": [
+          {
+            "name": "测试作者-测试视频",
+            "url": "https://www.douyin.com/media/high.mp4"
+          },
+          {
+            "name": "测试作者-图集测试-01",
+            "url": "https://www.douyin.com/media/p1.jpg"
+          },
+          {
+            "name": "测试作者-图集测试-02",
+            "url": "https://www.douyin.com/media/p2.png"
+          },
+          {
+            "name": "测试作者-图集测试-live-01",
+            "url": "https://www.douyin.com/media/live.mp4"
+          }
+        ]
+      }
+    },
+    {
+      "name": "click",
+      "data": "clicked"
+    },
+    {
+      "name": "download",
+      "data": {
+        "files": [
+          {
+            "file": "9cabed7e-2f44-4297-93d1-cc78662afb17.mp4",
+            "size": 960
+          }
+        ],
+        "head": "LEGNA-HIGH-MP4-"
+      }
+    },
+    {
+      "name": "mediaRequest",
+      "data": {
+        "path": "/media/high.mp4",
+        "referer": "https://www.douyin.com/",
+        "origin": null,
+        "range": null
+      }
+    }
+  ],
+  "pass": true
+}

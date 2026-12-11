@@ -1,0 +1,105 @@
+{
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "action": {
+    "default_icon": "img/icon.png",
+    "default_title": "LegnaCatch",
+    "default_popup": "popup.html"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  },
+  "description": "__MSG_description__",
+  "icons": {
+    "64": "/img/icon.png",
+    "128": "/img/icon128.png"
+  },
+  "manifest_version": 3,
+  "minimum_chrome_version": "111",
+  "name": "LegnaCatch",
+  "homepage_url": "https://github.com/LegnaOS/LegnaCatch",
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "tabs",
+    "webRequest",
+    "downloads",
+    "storage",
+    "webNavigation",
+    "alarms",
+    "declarativeNetRequest",
+    "scripting",
+    "sidePanel",
+    "contextMenus"
+  ],
+  "optional_permissions": [
+    "clipboardRead"
+  ],
+  "commands": {
+    "_execute_action": {},
+    "enable": {
+      "description": "__MSG_pause__ / __MSG_enable__"
+    },
+    "auto_down": {
+      "description": "__MSG_autoDownload__"
+    },
+    "catch": {
+      "description": "__MSG_cacheCapture__"
+    },
+    "m3u8": {
+      "description": "__MSG_m3u8Parser__"
+    },
+    "clear": {
+      "description": "__MSG_clear__"
+    },
+    "reboot": {
+      "description": "__MSG_restartExtension__"
+    },
+    "deepSearch": {
+      "description": "__MSG_deepSearch__"
+    },
+    "preview": {
+      "description": "__MSG_preview__"
+    }
+  },
+  "host_permissions": [
+    "*://*/*",
+    "<all_urls>"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "js/content-script.js",
+        "js/video-float.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "*://*.douyin.com/*",
+        "*://*.iesdouyin.com/*"
+      ],
+      "js": [
+        "catch-script/douyin-extract.js",
+        "catch-script/douyin.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    }
+  ],
+  "default_locale": "en",
+  "version": "1.0.0",
+  "incognito": "split",
+  "short_name": "LegnaCatch",
+  "version_name": "1.0.0 LegnaCatch"
+}

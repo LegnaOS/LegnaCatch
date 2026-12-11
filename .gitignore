@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+backup-*/
+*.zip
+node_modules/
+tests/e2e/.work/
